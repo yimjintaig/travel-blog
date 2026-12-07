@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<title>전주 한옥마을 1박2일 — 우리들의 여행</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* tokens */
+:root {
+  --bg:#FDFAF5; --bg2:#F3EDE0; --fg:#1A1208; --fg2:#5A4A38;
+  --border:#DDD0BB; --card:#FFFFFF;
+  --accent:#B5460F; --accent2:#E8820C; --gold:#C9A84C;
+  --d1:#7D3E1E; --d2:#2A5E3F;
+  --m-jt:#C04010; --m-yg:#8A6A00; --m-g:#6030B0;
+  --m-js:#2060B0; --m-ek:#2A7040; --m-ys:#A03020; --m-ms:#1A6060;
+  color-scheme:light;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1A150E;--bg2:#251C12;--fg:#F0E8D8;--fg2:#B8A48C;
+  --border:#3A2E1E;--card:#2A201A;
+  --accent:#E8601A;--accent2:#F4A030;--gold:#D4B060;
+  --d1:#E8784A;--d2:#4DAA78;
+  --m-jt:#F07040;--m-yg:#D4A820;--m-g:#9060E0;
+  --m-js:#5090E0;--m-ek:#50B070;--m-ys:#E06050;--m-ms:#30A0A0;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#1A150E;--bg2:#251C12;--fg:#F0E8D8;--fg2:#B8A48C;
+  --border:#3A2E1E;--card:#2A201A;
+  --accent:#E8601A;--accent2:#F4A030;--gold:#D4B060;
+  --d1:#E8784A;--d2:#4DAA78;
+  --m-jt:#F07040;--m-yg:#D4A820;--m-g:#9060E0;
+  --m-js:#5090E0;--m-ek:#50B070;--m-ys:#E06050;--m-ms:#30A0A0;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--fg);
+  font-family:'Noto Sans KR',sans-serif;font-size:14px;line-height:1.65;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:calc(env(safe-area-inset-bottom,0px)+3rem);
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+
+/* HERO */
+.hero{
+  background:linear-gradient(150deg,#5A1A06 0%,#A03010 45%,#C87830 100%);
+  color:#fff;margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));
+  margin-top:calc(-1*env(safe-area-inset-top,0px));
+  padding:calc(env(safe-area-inset-top,0px)+2rem) max(24px,env(safe-area-inset-left,0px)) 2rem;
+  position:relative;overflow:hidden;
+}
+.hero::after{content:"🏯";position:absolute;right:4%;bottom:-12px;font-size:7rem;opacity:.12;pointer-events:none}
+.hero-eye{font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;opacity:.8;margin-bottom:.4rem}
+.hero h1{font-family:'Noto Serif KR',serif;font-size:clamp(1.5rem,5vw,2.3rem);font-weight:700;line-height:1.2;text-wrap:balance;margin-bottom:.8rem}
+.hero-pills{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}
+.hero-pill{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:.25rem .8rem;font-size:11px;font-weight:500}
+
+.wrap{max-width:760px;margin:0 auto;padding-top:1.8rem}
+.sec{margin-bottom:2.2rem}
+.sec-label{font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-bottom:.4rem}
+.sec-title{font-family:'Noto Serif KR',serif;font-size:1.15rem;font-weight:700;margin-bottom:1rem}
+.divider{height:1px;background:var(--border);margin:1.8rem 0}
+
+/* DEPARTURE BOX */
+.dep-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.75rem}
+.dep-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1rem 1.1rem}
+.dep-card h4{font-size:12px;font-weight:700;margin-bottom:.3rem}
+.dep-row{display:flex;align-items:baseline;gap:.5rem;margin-bottom:.2rem}
+.dep-time{font-size:1.3rem;font-weight:700;font-variant-numeric:tabular-nums;color:var(--accent)}
+.dep-note{font-size:12px;color:var(--fg2)}
+
+/* MEMBER CHIPS */
+.member-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.2rem}
+.m{display:inline-flex;align-items:center;gap:.35rem;border-radius:999px;padding:.25rem .75rem;font-size:12px;font-weight:700;color:#fff}
+.m-jt{background:var(--m-jt)}.m-yg{background:var(--m-yg)}.m-g{background:var(--m-g)}
+.m-js{background:var(--m-js)}.m-ek{background:var(--m-ek)}.m-ys{background:var(--m-ys)}.m-ms{background:var(--m-ms)}
+
+/* OPTION TABS */
+.opt-tabs{display:flex;gap:.5rem;margin-bottom:1.2rem;flex-wrap:wrap}
+.opt-tab{
+  background:var(--bg2);border:1.5px solid var(--border);border-radius:10px;
+  padding:.5rem 1rem;font-size:13px;font-weight:700;cursor:pointer;
+  color:var(--fg2);transition:all .18s;user-select:none;
+}
+.opt-tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.opt-panel{display:none}.opt-panel.active{display:block}
+
+/* TIMELINE */
+.day-hd{display:flex;align-items:center;gap:.8rem;margin-bottom:1.1rem}
+.day-badge{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;flex-shrink:0}
+.d1 .day-badge{background:var(--d1)}.d2 .day-badge{background:var(--d2)}
+.day-hd-txt h3{font-family:'Noto Serif KR',serif;font-size:1rem;font-weight:700}
+.day-hd-txt p{font-size:11px;color:var(--fg2);margin-top:1px}
+
+.tl{position:relative;padding-left:1.4rem;margin-bottom:1.6rem}
+.tl::before{content:'';position:absolute;left:5px;top:8px;bottom:8px;width:2px;background:var(--border);border-radius:2px}
+.tl-item{position:relative;margin-bottom:.85rem}
+.tl-item::before{content:'';position:absolute;left:-1.15rem;top:13px;width:9px;height:9px;border-radius:50%;background:var(--card);border:2px solid var(--border);z-index:1}
+.d1 .tl-item::before{border-color:var(--d1)}.d2 .tl-item::before{border-color:var(--d2)}
+.tl-item.star::before{background:var(--accent2);border-color:var(--accent2)}
+.tl-item.join::before{background:var(--gold);border-color:var(--gold)}
+
+.ac{background:var(--card);border:1px solid var(--border);border-radius:11px;padding:.8rem 1rem}
+.ac.hl{border-color:var(--accent2);background:color-mix(in srgb,var(--accent2) 5%,var(--card))}
+.ac.join-card{border-color:var(--gold);border-style:dashed}
+.ac-row{display:flex;gap:.65rem;align-items:flex-start}
+.ac-time{font-size:12px;font-weight:700;color:var(--fg2);white-space:nowrap;min-width:44px;padding-top:1px;font-variant-numeric:tabular-nums}
+.ac-body{flex:1;min-width:0}
+.ac-name{font-weight:700;font-size:13px;display:flex;align-items:center;gap:.35rem;flex-wrap:wrap;margin-bottom:.25rem}
+.ac-desc{font-size:12px;color:var(--fg2);line-height:1.55}
+.tag{background:var(--bg2);color:var(--fg2);border-radius:999px;padding:1px 7px;font-size:10px;font-weight:700;white-space:nowrap}
+.tag.f{color:var(--accent)}.tag.s{color:var(--d2)}.tag.h{color:var(--gold)}.tag.k{color:#6830B0}.tag.c{color:#2870B0}.tag.drink{color:var(--accent)}
+
+.who{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.4rem}
+.w{border-radius:999px;padding:1px 8px;font-size:10px;font-weight:700;color:#fff}
+.w.jt{background:var(--m-jt)}.w.yg{background:var(--m-yg)}.w.g{background:var(--m-g)}
+.w.js{background:var(--m-js)}.w.ek{background:var(--m-ek)}.w.ys{background:var(--m-ys)}.w.ms{background:var(--m-ms)}
+.w.all{background:var(--fg2)}
+
+/* SKIP BOX inside option */
+.skip-box{background:var(--bg2);border-left:3px solid var(--border);border-radius:0 8px 8px 0;padding:.7rem 1rem;font-size:12px;color:var(--fg2);margin-top:.5rem}
+.skip-box strong{color:var(--fg)}
+
+/* MENU DETAIL CARDS */
+.menu-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.75rem}
+.menu-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1rem 1.1rem}
+.menu-card h4{font-size:13px;font-weight:700;margin-bottom:.5rem;display:flex;align-items:center;gap:.4rem}
+.menu-item{font-size:12px;color:var(--fg2);padding:.2rem 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:baseline;gap:.5rem}
+.menu-item:last-child{border-bottom:none}
+.menu-item span{color:var(--fg);font-weight:600;font-size:11px}
+.menu-note{font-size:11px;color:var(--accent2);margin-top:.4rem;line-height:1.45}
+
+/* STAY CARDS */
+.stay-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.85rem;margin-bottom:1rem}
+.stay-card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;position:relative}
+.stay-card.cur{border-color:var(--gold);box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 25%,transparent)}
+.stay-card.best{border-color:var(--d2)}
+.stay-badge{position:absolute;top:.7rem;right:.7rem;border-radius:999px;padding:2px 9px;font-size:10px;font-weight:700;color:#fff}
+.sb-cur{background:var(--gold)}.sb-best{background:var(--d2)}.sb-budget{background:var(--accent)}
+.stay-top{padding:1rem 1.1rem .6rem}
+.stay-top h4{font-size:.9rem;font-weight:700;margin-bottom:.45rem;line-height:1.3;padding-right:3.5rem}
+.stay-pills{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:.6rem}
+.sp{border-radius:999px;padding:2px 8px;font-size:10px;font-weight:700;border:1px solid var(--border);color:var(--fg2)}
+.sp.walk{color:var(--d2);border-color:var(--d2)}.sp.price{color:var(--accent);border-color:var(--accent)}.sp.info{color:#6830B0;border-color:#6830B0}
+.stay-bar{height:3px;margin:0 1.1rem .7rem;border-radius:2px;background:var(--border);overflow:hidden}
+.stay-bar-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--d2),var(--accent2))}
+.stay-desc{padding:0 1.1rem .9rem;font-size:11.5px;color:var(--fg2);line-height:1.6}
+.stay-tip{background:var(--bg2);border-top:1px solid var(--border);padding:.6rem 1.1rem;font-size:11px;color:var(--fg2);line-height:1.5}
+.stay-compare{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow-x:auto;margin-bottom:1rem}
+table.scmp{width:100%;border-collapse:collapse;font-size:12px;min-width:480px}
+table.scmp thead tr{background:var(--bg2)}
+table.scmp th{padding:.5rem .75rem;text-align:left;font-weight:700;font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--fg2);border-bottom:2px solid var(--border)}
+table.scmp td{padding:.55rem .75rem;border-bottom:1px solid var(--border);vertical-align:middle;line-height:1.45}
+table.scmp tr:last-child td{border-bottom:none}
+table.scmp tr:hover{background:var(--bg2)}
+table.scmp tr.row-cur td{background:color-mix(in srgb,var(--gold) 7%,var(--card))}
+table.scmp tr.row-best td{background:color-mix(in srgb,var(--d2) 5%,var(--card))}
+.sn{font-weight:700;font-size:12px}.sn small{font-weight:400;font-size:10px;color:var(--fg2);display:block}
+.swalk{font-weight:700;color:var(--d2)}.sprc{font-weight:700;color:var(--accent)}.sstar{color:var(--gold)}
+
+/* PICKS TABLE */
+.picks-table-wrap{overflow-x:auto}
+table.picks{width:100%;border-collapse:collapse;font-size:12px;min-width:540px}
+table.picks thead tr{background:var(--bg2)}
+table.picks th{padding:.55rem .75rem;text-align:left;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--fg2);border-bottom:2px solid var(--border)}
+table.picks td{padding:.6rem .75rem;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.5}
+table.picks tr:last-child td{border-bottom:none}
+table.picks tr:hover{background:var(--bg2)}
+.pick-name{display:flex;align-items:center;gap:.4rem;font-weight:700}
+.pick-yes{color:var(--d2)}.pick-no{color:var(--accent)}
+.reason{font-size:11px;color:var(--fg2)}
+
+/* SOURCE NOTE */
+.src{font-size:11px;color:var(--fg2);opacity:.75;margin-top:.4rem;line-height:1.4}
+.src a{color:var(--accent2);text-decoration:none}
+.src a:hover{text-decoration:underline}
+
+/* FESTIVAL CARDS */
+.fest-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;margin-bottom:1.2rem}
+.fest-card{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.fest-img{height:160px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.fest-img .fi-emoji{font-size:3.2rem;margin-bottom:.4rem;filter:drop-shadow(0 2px 8px rgba(0,0,0,.3))}
+.fest-img .fi-label{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.85)}
+.fest-img .fi-year{position:absolute;top:.6rem;right:.8rem;background:rgba(0,0,0,.35);color:#fff;border-radius:999px;padding:2px 10px;font-size:10px;font-weight:700}
+.fi-yeojae{background:linear-gradient(135deg,#1a0a3a 0%,#3d1565 40%,#7b2d8b 70%,#c05010 100%)}
+.fi-gukip{background:linear-gradient(135deg,#0a2a1a 0%,#1a5a30 40%,#2d8a5a 70%,#5aaa80 100%)}
+.fi-winter{background:linear-gradient(135deg,#0a1a3a 0%,#1a3a6a 40%,#3060a0 70%,#60a0c8 100%)}
+.fi-xmas{background:linear-gradient(135deg,#1a0a0a 0%,#5a1010 40%,#8a2020 70%,#c04040 100%)}
+.fest-body{padding:1rem 1.1rem}
+.fest-body h4{font-family:'Noto Serif KR',serif;font-size:.95rem;font-weight:700;margin-bottom:.5rem;line-height:1.3}
+.fest-meta{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.6rem}
+.fest-meta .fmeta{background:var(--bg2);border:1px solid var(--border);border-radius:999px;padding:2px 9px;font-size:10px;font-weight:700;color:var(--fg2)}
+.fest-meta .fmeta.date{color:var(--accent)}
+.fest-meta .fmeta.loc{color:var(--d2)}
+.fest-desc{font-size:12px;color:var(--fg2);line-height:1.6}
+.fest-tips{background:var(--bg2);border-left:3px solid var(--gold);border-radius:0 8px 8px 0;padding:.6rem .9rem;margin-top:.7rem;font-size:11px;color:var(--fg2);line-height:1.5}
+.fest-tips strong{color:var(--fg)}
+.fest-status-wrap{margin-bottom:1.2rem}
+.fest-status{background:color-mix(in srgb,var(--accent2) 10%,var(--card));border:1px solid var(--accent2);border-radius:12px;padding:.9rem 1.1rem;font-size:12px;line-height:1.6}
+.fest-status strong{color:var(--accent)}
+
+footer{text-align:center;color:var(--fg2);font-size:11px;margin-top:2.5rem;padding-top:1.2rem;border-top:1px solid var(--border)}
+
+/* APPLY BUTTON */
+.apply-btn{
+  position:absolute;top:1rem;right:max(16px,env(safe-area-inset-right,0px));
+  background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.5);
+  color:#fff;border-radius:999px;padding:.4rem 1rem;
+  font-size:12px;font-weight:700;cursor:pointer;
+  backdrop-filter:blur(6px);transition:all .2s;white-space:nowrap;
+  font-family:'Noto Sans KR',sans-serif;
+}
+.apply-btn:hover{background:rgba(255,255,255,.32);border-color:#fff}
+
+/* MODAL */
+.modal-overlay{
+  display:none;position:fixed;inset:0;z-index:1000;
+  background:rgba(0,0,0,.55);backdrop-filter:blur(4px);
+  align-items:center;justify-content:center;padding:1.5rem;
+}
+.modal-overlay.open{display:flex}
+.modal{
+  background:var(--card);border:1px solid var(--border);border-radius:20px;
+  width:100%;max-width:420px;padding:2rem;
+  box-shadow:0 20px 60px rgba(0,0,0,.3);position:relative;
+}
+.modal-close{
+  position:absolute;top:1rem;right:1rem;
+  background:var(--bg2);border:1px solid var(--border);border-radius:50%;
+  width:32px;height:32px;cursor:pointer;font-size:16px;
+  display:flex;align-items:center;justify-content:center;color:var(--fg2);
+  transition:all .15s;
+}
+.modal-close:hover{background:var(--border);color:var(--fg)}
+.modal-title{font-family:'Noto Serif KR',serif;font-size:1.1rem;font-weight:700;margin-bottom:.3rem}
+.modal-sub{font-size:12px;color:var(--fg2);margin-bottom:1.5rem;line-height:1.55}
+.form-group{margin-bottom:1rem}
+.form-label{display:block;font-size:12px;font-weight:700;color:var(--fg2);margin-bottom:.35rem}
+.form-input{
+  width:100%;background:var(--bg2);border:1.5px solid var(--border);
+  border-radius:10px;padding:.65rem .9rem;font-size:14px;color:var(--fg);
+  font-family:'Noto Sans KR',sans-serif;outline:none;transition:border-color .15s;
+}
+.form-input:focus{border-color:var(--accent)}
+.form-input::placeholder{color:var(--fg2);opacity:.6}
+.submit-btn{
+  width:100%;background:var(--accent);color:#fff;border:none;border-radius:10px;
+  padding:.8rem;font-size:14px;font-weight:700;cursor:pointer;
+  font-family:'Noto Sans KR',sans-serif;margin-top:.5rem;transition:background .15s;
+}
+.submit-btn:hover{background:var(--d1)}
+.modal-success{text-align:center;padding:1rem 0}
+.modal-success .s-icon{font-size:3rem;margin-bottom:.8rem}
+.modal-success h3{font-family:'Noto Serif KR',serif;font-size:1.05rem;margin-bottom:.5rem}
+.modal-success p{font-size:12px;color:var(--fg2);line-height:1.6}
+</style>
+
+<!-- HERO -->
+<div class="hero">
+  <button class="apply-btn" onclick="openApplyModal()">📍 다른지역 신청하기</button>
+  <div class="hero-eye">2026 · 12월 19~20일 · 전북 전주</div>
+  <h1>전주 한옥마을<br>우리들의 1박 2일</h1>
+  <div class="hero-pills">
+    <span class="hero-pill">🚗 자차 이동</span>
+    <span class="hero-pill">🏨 꽃샘 호텔</span>
+    <span class="hero-pill">👥 임·영·건·지·은·영·명</span>
+    <span class="hero-pill">3가지 코스 선택</span>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- MEMBERS -->
+<div class="sec">
+  <div class="sec-label">멤버 & 취향</div>
+  <div class="member-row">
+    <span class="m m-jt">임진택 🍲🍶</span>
+    <span class="m m-yg">영근이 🕐늦합류</span>
+    <span class="m m-g">건이 🎤노래방</span>
+    <span class="m m-js">지숙이 🧃논알코올</span>
+    <span class="m m-ek">은경이 🍶저칼로리</span>
+    <span class="m m-ys">영신이 🥩소고기</span>
+    <span class="m m-ms">명숙이 🍚비빔밥</span>
+  </div>
+</div>
+
+<!-- DEPARTURE -->
+<div class="sec">
+  <div class="sec-label">출발 정보</div>
+  <div class="dep-grid">
+    <div class="dep-card">
+      <h4>🚗 1조 — 임진택·건이·지숙·은경·명숙 (5명)</h4>
+      <div class="dep-row"><span class="dep-time">11:00</span><span class="dep-note">서울 출발</span></div>
+      <div class="dep-note">전주 도착 약 13:30 | 숙소에 짐 맡기기</div>
+    </div>
+    <div class="dep-card">
+      <h4>🚗 2조 — 영근이 (별도 출발)</h4>
+      <div class="dep-row"><span class="dep-time">15:00</span><span class="dep-note">서울 출발</span></div>
+      <div class="dep-note">전주 도착 약 17:30 | 숙소 앞 합류</div>
+    </div>
+  </div>
+
+  <!-- HOTEL SELECT BOX -->
+  <div style="margin-top:1.2rem">
+    <div class="sec-label" style="margin-bottom:.6rem">🏨 숙소 선택 · 가성비 비교 (7명 기준)</div>
+    <div class="stay-compare">
+      <table class="scmp">
+        <thead><tr>
+          <th>숙소</th>
+          <th>한옥마을</th>
+          <th>주차</th>
+          <th>7인</th>
+          <th>1인 예상가 (12월 주말)</th>
+          <th>특이사항</th>
+        </tr></thead>
+        <tbody>
+          <tr class="row-cur">
+            <td><div class="sn">꽃샘 호텔 <small>현재 계획</small></div></td>
+            <td><span class="swalk">🚶 10분</span></td>
+            <td>✅</td>
+            <td>복수 객실</td>
+            <td><span class="sprc">3~5만원</span></td>
+            <td>영근이 합류 포인트 용이</td>
+          </tr>
+          <tr class="row-best">
+            <td><div class="sn">낭만시대 게스트하우스 <small>🏆 가성비 1위</small></div></td>
+            <td><span class="swalk">🚶 1분 ★</span></td>
+            <td>❌ 공영</td>
+            <td>다인실</td>
+            <td><span class="sprc">2.5~3만원 ★</span></td>
+            <td>가장 저렴 · 위치 최고</td>
+          </tr>
+          <tr>
+            <td><div class="sn">산아래</div></td>
+            <td><span class="swalk">🚶 3분</span></td>
+            <td>❌ 공영</td>
+            <td>혼합 가능</td>
+            <td><span class="sprc">3.7~4만원</span></td>
+            <td>주말 조기 마감 주의</td>
+          </tr>
+          <tr>
+            <td><div class="sn">연우당 / 정가 한옥</div></td>
+            <td><span class="swalk">🚶 내부</span></td>
+            <td>❌ 공영</td>
+            <td>독채 가능</td>
+            <td><span class="sprc">4~5만원</span></td>
+            <td>온돌 한옥 · 추운 밤 패딩 필수</td>
+          </tr>
+          <tr>
+            <td><div class="sn">더 빈센트 한옥마을</div></td>
+            <td><span class="swalk">🚶 4분</span></td>
+            <td>🅿 협소</td>
+            <td>복수 객실</td>
+            <td><span class="sprc">5~7만원</span></td>
+            <td>호텔 편의시설 · 엘리베이터</td>
+          </tr>
+          <tr>
+            <td><div class="sn">모텔 (객리단길)</div></td>
+            <td><span class="swalk">🚶 7~10분</span></td>
+            <td>✅ 넉넉</td>
+            <td>복수 객실</td>
+            <td><span class="sprc">2~3만원</span></td>
+            <td>가장 저렴하나 귀숙 거리 있음</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="skip-box" style="border-color:var(--d2);font-size:11.5px">
+      👥 <strong>7인 숙박 전략:</strong>
+      ① <strong>게스트하우스 다인실 2개</strong> (낭만시대·산아래) — 1인 3만원 이하 가능, 가성비 최고 &nbsp;|&nbsp;
+      ② <strong>한옥 독채</strong> (연우당 등) — 감성 ↑ &nbsp;|&nbsp;
+      ③ <strong>호텔 2~3개 객실</strong> (꽃샘·빈센트) — 편의시설 편리, 주차 용이<br>
+      🔑 <strong>예약 전 확인:</strong> 주차 대수 · 최대 인원 · 체크인 시각 · 12월 주말 성수기 요금
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- OPTION TABS -->
+<div class="sec">
+  <div class="sec-label">일정 코스 선택</div>
+  <div class="sec-title">3가지 코스 중 하나를 골라요</div>
+
+  <div class="opt-tabs">
+    <div class="opt-tab active" onclick="selectOpt('a',this)">A코스 · 한옥 문화 풀코스</div>
+    <div class="opt-tab" onclick="selectOpt('b',this)">B코스 · 먹방 집중 코스</div>
+    <div class="opt-tab" onclick="selectOpt('c',this)">C코스 · 여유 힐링 코스</div>
+  </div>
+
+  <!-- ============ OPTION A ============ -->
+  <div class="opt-panel active" id="opt-a">
+    <div class="skip-box" style="border-color:var(--d1);margin-bottom:1rem">
+      <strong>A코스 · 한옥 문화 풀코스</strong> — 경기전·한복·오목대·카페·소고기·막걸리·노래방 전부 소화. 활동적인 멤버 선호. 추천: 건이★ / 지숙이★ / 명숙이★
+    </div>
+
+    <!-- DAY 1 -->
+    <div class="day-hd d1"><div class="day-badge">DAY<br>1</div><div class="day-hd-txt"><h3>토요일 12월 19일</h3><p>도착 → 문화 체험 → 소고기 → 막걸리 → 노래방</p></div></div>
+    <div class="tl d1">
+      <div class="tl-item">
+        <div class="ac"><div class="ac-row"><div class="ac-time">13:30</div><div class="ac-body">
+          <div class="ac-name">전주 도착 · 짐 맡기기 <span class="tag h">숙소</span></div>
+          <div class="ac-desc">숙소 도착 → 짐 맡기기 (체크인 보통 15:00). 한옥마을 이동.<br>
+          <span style="font-size:11px;color:var(--gold)">🏨 숙소별 위치:</span>
+          <span style="font-size:11px;color:var(--fg2)"> 꽃샘호텔(차로 이동) · 낭만시대·산아래(한옥마을 도보 1~3분) · 연우당(마을 내부) · 더빈센트(도보 4분)</span></div>
+          <div class="who"><span class="w jt">임진택</span><span class="w g">건이</span><span class="w js">지숙</span><span class="w ek">은경</span><span class="w ms">명숙</span></div>
+        </div></div></div>
+      </div>
+      <div class="tl-item star">
+        <div class="ac hl"><div class="ac-row"><div class="ac-time">14:00</div><div class="ac-body">
+          <div class="ac-name">점심 — 전주 돌솥 비빔밥 <span class="tag f">🍚 식사</span></div>
+          <div class="ac-desc">한국관·고궁·가족회관 등. 돌솥비빔밥 1인 12,000~15,000원.</div>
+          <div class="who"><span class="w ms">명숙이 ★최애</span><span class="w jt">임진택</span><span class="w g">건이</span><span class="w js">지숙</span><span class="w ek">은경</span></div>
+        </div></div></div>
+      </div>
+      <div class="tl-item">
+        <div class="ac"><div class="ac-row"><div class="ac-time">15:30</div><div class="ac-body">
+          <div class="ac-name">경기전 · 전동성당 <span class="tag s">🏯 관광</span></div>
+          <div class="ac-desc">경기전 입장 3,000원 (한복 착용 시 무료). 태조 어진, 전동성당 사진명소.</div>
+          <div class="who"><span class="w jt">임진택</span><span class="w g">건이</span><span class="w js">지숙</span><span class="w ek">은경</span><span class="w ms">명숙</span></div>
+        </div></div></div>
+      </div>
+      <div class="tl-item star">
+        <div class="ac hl"><div class="ac-row"><div class="ac-time">16:30</div><div class="ac-body">
+          <div class="ac-name">한복 체험 · 한옥마을 산책 <span class="tag s">체험</span></div>
+          <div class="ac-desc">한복 대여 15,000원~. 한옥 골목 단체 사진. 풍남문·교동 거리.</div>
+          <div class="who"><span class="w js">지숙이 ★</span><span class="w g">건이</span><span class="w ek">은경</span><span class="w ms">명숙</span></div>
+        </div></div></div>
+      </div>
+      <div class="tl-item star">
+        <div class="ac hl"><div class="ac-row"><div class="ac-time">17:30</div><div class="ac-body">
+          <div class="ac-name">라한호텔 하녹당 카페 <span class="tag c">☕ 카페</span></div>
+          <div class="ac-desc">2층 통유리·루프탑에서 한옥마을 전경. 체크인 전 휴식. 음료 약 7,000원.</div>
+          <div class="who"><span class="w js">지숙이</span><span class="w ek">은경</span><span class="w ms">명숙</span><span class="w g">건이</span><span class="w jt">임진택</span></div>
+          <div class="src">📎 <a href="https://mom-mom.net/travel/places/69520636669da585e5e7302e" target="_blank">mom-mom.net 2026 소개</a> · 완산구 기린대로 85 라한호텔 2F · 10:30~22:30</div>
+        </div></div></div>
+      </div>
+      <div class="tl-item join">
+        <div class="ac join-card"><div class="ac-row"><div class="ac-time">18:00</div><div class="ac-body">
+          <div class="ac-name">체크인 · 영근이 합류! <span class="tag h">숙소</span></div>
+          <div class="ac-desc">숙소 체크인 + 영근이 도착 (서울 15:00 출발 → 약 17:30 도착). 숙소 앞 집결.<br>
+            <span style="font-size:11px;display:block;margin-top:.4rem;padding:.4rem .6rem;background:color-mix(in srgb,var(--gold) 10%,transparent);border-radius:6px">
+              <strong style="color:var(--gold)">🏨 숙소 옵션:</strong><br>
+              · <strong>꽃샘 호텔</strong> — 한옥마을 도보 10분, 1인 3~5만원, 주차 편함<br>
+              · <strong>낭만시대 게스트하우스</strong> — 도보 1분 ★, 1인 2.5~3만원 최저가, 다인실<br>
+              · <strong>산아래</strong> — 도보 3분, 1인 3.7~4만원, 개인실+다인실 혼합<br>
+              · <strong>연우당·정가 한옥</strong> — 마을 내부, 1인 4~5만원, 온돌 한옥 독채<br>
+              · <strong>더 빈센트</strong> — 도보 4분, 1인 5~7만원, 호텔형 편의시설
+            </span>
+          </div>
+          <div class="who"><span class="w yg">영근이 도착 ★</span><span class="w all">7명 완성</span></div>
+        </div></div></div>
+      </div>
+      <div class="tl-item star">
+        <div class="ac hl"><div class="ac-row"><div class="ac-time">19:00</div><div class="ac-body">
+          <div class="ac-name">저녁 — 전주 한우 특수부위 모듬 <span class="tag f">🥩 식사</span></div>
+          <div class="ac-desc">한일관·전일옥 등. 특수부위 소량씩 다양하게 주문 (아래 영신이 메뉴 참고). 1인 35,000~45,000원.</div>
+          <div class="who"><span class="w ys">영신이 ★최애</span><span class="w all">7명 전원</span></div>
+        </div></div></div>
+      </div>
+      <div class="tl-item star">
+        <div class="ac hl"><div class="ac-row"><div class="ac-time">21:00</div><div class="ac-body">
+          <div class="ac-name">전주 막걸리 2차 <span class="tag drink">🍶 막걸리</span></div>
+          <div class="ac-desc">삼백집·왱이집 등. 막걸리 한 주전자에 안주 10가지~. 1인 15,000~20,000원.<br>은경이 저칼로리 안주 · 지숙이 논알코올 음료 → 아래 메뉴 참고.</div>
+          <div class="who"><span class="w jt">임진택 ★</span><span class="w ek">은경이 ★</span><span class="w yg">영근</span><span class="w g">건이</span><span class="w ys">영신</span><span class="w ms">명숙</span><span class="w js">지숙(논알코올)</span></div>
+        </div></div></div>
+      </div>
+      <div class="tl-item star">
+        <div class="ac hl"><div class="ac-row"><div class="ac-time">22:30</div><div class="ac-body">
+          <div class="ac-name">노래방 🎤 <span class="tag k">🎤 노래방</span></div>
+          <div class="ac-desc">한옥마을 인근 코인노래방 또는 일반노래방. 1~2시간. 1인 10,000~15,000원.</div>
+          <div class="who"><span class="w g">건이 ★최애</span><span class="w yg">영근</span><span class="w jt">임진택</span><span class="w ek">은경</span><span class="w ys">영신</span></div>
+        </div></div></div>
+      </div>
+      <div class="tl-item">
+        <div class="ac"><div class="ac-row"><div class="ac-time">00:00</div><div class="ac-body">
+          <div class="ac-name">숙소 복귀 <span class="tag h">숙소</span></div>
+          <div class="ac-desc">숙소 복귀 · 편의점 간식 후 취침.<br><span style="font-size:11px;color:var(--fg2)">💡 귀숙 거리: 낭만시대·산아래·연우당(도보 1~3분) / 꽃샘·빈센트(도보 5~10분) / 모텔(택시 1,500원)</span></div>
+        </div></div></div>
+      </div>
+    </div>
+
+    <!-- DAY 2 -->
+    <div class="day-hd d2"><div class="day-badge">DAY<br>2</div><div class="day-hd-txt"><h3>일요일 12월 20일</h3><p>해장국 → 체크아웃 → 10:00 귀경</p></div></div>
+    <div class="tl d2">
+      <div class="tl-item star">
+        <div class="ac hl"><div class="ac-row"><div class="ac-time">08:00</div><div class="ac-body">
+          <div class="ac-name">아침 — 전주 콩나물국밥 (해장!) <span class="tag f">🍲 해장</span></div>
+          <div class="ac-desc">현대옥·왱이집 등. 뚝배기 국밥. 생막걸리 추가 선택 가능 (지숙이는 국밥만). 1인 8,000~10,000원.</div>
+          <div class="who"><span class="w jt">임진택 ★최애</span><span class="w all">7명 전원</span><span class="w js">지숙(국밥만)</span></div>
+        </div></div></div>
+      </div>
+      <div class="tl-item">
+        <div class="ac"><div class="ac-row"><div class="ac-time">09:00</div><div class="ac-body">
+          <div class="ac-name">체크아웃 · 짐 정리 <span class="tag h">숙소</span></div>
+          <div class="ac-desc">체크아웃. 짐은 차에 싣고 출발 준비.<br>
+            <span style="font-size:11px;color:var(--fg2)">📌 체크아웃 시각: 꽃샘·빈센트(11:00) / 게스트하우스(10:00~11:00) / 한옥 독채(10:00) — 미리 확인 필수</span>
+          </div>
+        </div></div></div>
+      </div>
+      <div class="tl-item">
+        <div class="ac"><div class="ac-row"><div class="ac-time">09:30</div><div class="ac-body">
+          <div class="ac-name">한옥마을 아침 산책 · 간단 기념품 <span class="tag s">산책</span></div>
+          <div class="ac-desc">짧게 태조로 한과·전통주 기념품 구매.</div>
+        </div></div></div>
+      </div>
+      <div class="tl-item">
+        <div class="ac"><div class="ac-row"><div class="ac-time">10:00</div><div class="ac-body">
+          <div class="ac-name">서울 귀경 출발 🚗 <span class="tag">이동</span></div>
+          <div class="ac-desc">서울 도착 약 12:30~13:00.</div>
+        </div></div></div>
+      </div>
+    </div>
+    <div class="skip-box">⏭ A코스 스킵 없음 — 모든 일정 소화. 체력 소모가 있지만 가장 알차요.</div>
+  </div>
+
+  <!-- ============ OPTION B ============ -->
+  <div class="opt-panel" id="opt-b">
+    <div class="skip-box" style="border-color:var(--accent);margin-bottom:1rem">
+      <strong>B코스 · 먹방 집중 코스</strong> — 한복·한지공방 스킵, 대신 시장 간식 투어 추가. 먹는 걸 즐기는 멤버 선호. 추천: 임진택★ / 영근이★ / 영신이★
+    </div>
+
+    <div class="day-hd d1"><div class="day-badge">DAY<br>1</div><div class="day-hd-txt"><h3>토요일 12월 19일</h3><p>도착 → 비빔밥 → 시장 간식 → 카페 → 소고기 → 막걸리 → 노래방</p></div></div>
+    <div class="tl d1">
+      <div class="tl-item">
+        <div class="ac"><div class="ac-row"><div class="ac-time">13:30</div><div class="ac-body">
+          <div class="ac-name">전주 도착 · 짐 맡기기 <span class="tag h">숙소</span></div>
+          <div class="ac-desc">숙소 짐 맡기기. 한옥마을 출발.<br>
+          <span style="font-size:11px;color:var(--gold)">🏨 숙소별 위치:</span>
+          <span style="font-size:11px;color:var(--fg2)"> 꽃샘호텔(차로 이동) · 낭만시대·산아래(한옥마을 도보 1~3분) · 연우당(마을 내부) · 더빈센트(도보 4분)</span></div>
+          <div class="who"><span class="w jt">임진택</span><span class="w g">건이</span><span class="w js">지숙</span><span class="w ek">은경</span><span class="w ms">명숙</span></div>
+        </div></div></div>
+      </div>
+      <div class="tl-item star">
+        <div class="ac hl"><div class="ac-row"><div class="ac-time">14:00</div><div class="ac-body">
+          <div class="ac-name">점심 — 전주 돌솥 비빔밥 <span class="tag f">🍚 식사</span></div>
+          <div class="ac-desc">한국관·고궁·가족회관 등. 1인 12,000~15,000원.</div>
+          <div class="who"><span class="w ms">명숙이 ★최애</span><span class="w all">전원</span></div>
+        </div></div></div>
+      </div>
+      <div class="tl-item">
+        <div class="ac"><div class="ac-row"><div class="ac-time">15:00</div><div class="ac-body">
+          <div class="ac-name">경기전 (짧게) <span class="tag s">관광</span></div>
+          <div class="ac-desc">빠르게 한 바퀴. 입장 3,000원 (한복 무료). 사진 찍고 이동.</div>
+          <div class="who"><span class="w all">전원</span></div>
+        </div></div></div>
+      </div>
+      <div class="tl-item star">
+        <div class="ac hl"><div class="ac-row"><div class="ac-time">15:40</div><div class="ac-body">
+          <div class="ac-name">남부시장 청년몰 간식 투어 <span class="tag f">🍡 간식</span></div>
+          <div class="ac-desc">꿀빵·비빔밥떡볶이·수제아이스크림·핫도그 등 길거리 음식 탐방. 토요일 야시장 (저녁 7시 오픈) 사전 체크.</div>
+          <div class="who"><span class="w jt">임진택 ★</span><span class="w all">전원</span></div>
+        </div></div></div>
+      </div>
+      <div class="tl-item star">
+        <div class="ac hl"><div class="ac-row"><div class="ac-time">17:00</div><div class="ac-body">
+          <div class="ac-name">인디비주얼 한옥마을점 카페 <span class="tag c">☕ 카페</span></div>
+          <div class="ac-desc">바리스타 챔피언 커피. 본관·별관·테라스로 7명 단체 여유. 음료 약 6,000원.</div>
+          <div class="who"><span class="w js">지숙이</span><span class="w ek">은경</span><span class="w ms">명숙</span><span class="w all">전원</span></div>
+          <div class="src">📎 <a href="https://mom-mom.net/travel/places/6954bc7491a6021d5a93a826" target="_blank">mom-mom.net 2026 소개</a> · 완산구 한지길 9-4 1F · 10:00~22:00 · 0507-1460-2959</div>
+        </div></div></div>
+      </div>
+      <div class="tl-item join">
+        <div class="ac join-card"><div class="ac-row"><div class="ac-time">18:00</div><div class="ac-body">
+          <div class="ac-name">체크인 · 영근이 합류! <span class="tag h">숙소</span></div>
+          <div class="ac-desc">숙소 체크인. 영근이 약 17:30 도착 → 숙소 합류.<br>
+            <span style="font-size:11px;display:block;margin-top:.4rem;padding:.4rem .6rem;background:color-mix(in srgb,var(--gold) 10%,transparent);border-radius:6px">
+              <strong style="color:var(--gold)">🏨 숙소 옵션 & 1인 예상가 (11월 주말):</strong><br>
+              · <strong>낭만시대 게스트하우스</strong> 도보 1분 — 2.5~3만원 ★최저<br>
+              · <strong>산아래</strong> 도보 3분 — 3.7~4만원<br>
+              · <strong>연우당·정가 한옥</strong> 마을 내부 — 4~5만원, 온돌 독채<br>
+              · <strong>더 빈센트</strong> 도보 4분 — 5~7만원, 호텔형<br>
+              · <strong>꽃샘 호텔</strong> 도보 10분 — 3~5만원, 주차 편함
+            </span>
+          </div>
+          <div class="who"><span class="w yg">영근이 도착 ★</span><span class="w all">7명 완성</span></div>
+        </div></div></div>
+      </div>
+      <div class="tl-item star">
+        <div class="ac hl"><div class="ac-row"><div class="ac-time">19:00</div><div class="ac-body">
+          <div class="ac-name">저녁 — 한우 특수부위 모듬 <span class="tag f">🥩 식사</span></div>
+          <div class="ac-desc">특수부위 소량씩 다양하게. 1인 35,000~45,000원. 아래 영신이 메뉴 참고.</div>
+          <div class="who"><span class="w ys">영신이 ★최애</span><span class="w yg">영근이 ★</span><span class="w all">전원</span></div>
+        </div></div></div>
+      </div>
+      <div class="tl-item star">
+        <div class="ac hl"><div class="ac-row"><div class="ac-time">21:00</div><div class="ac-body">
+          <div class="ac-name">전주 막걸리 2차 <span class="tag drink">🍶 막걸리</span></div>
+          <div class="ac-desc">삼백집·왱이집 등. 은경이 저칼로리 안주·지숙이 논알코올 → 아래 메뉴 참고.</div>
+          <div class="who"><span class="w jt">임진택 ★</span><span class="w ek">은경이 ★</span><span class="w yg">영근</span><span class="w g">건이</span><span class="w ys">영신</span><span class="w ms">명숙</span><span class="w js">지숙(논알코올)</span></div>
+        </div></div></div>
+      </div>
+      <div class="tl-item star">
+        <div class="ac hl"><div class="ac-row"><div class="ac-time">22:30</div><div class="ac-body">
+          <div class="ac-name">노래방 🎤 <span class="tag k">노래방</span></div>
+          <div class="ac-desc">1~2시간. 1인 10,000~15,000원.</div>
+          <div class="who"><span class="w g">건이 ★최애</span><span class="w yg">영근</span><span class="w jt">임진택</span><span class="w ek">은경</span></div>
+        </div></div></div>
+      </div>
+    </div>
+
+    <div class="day-hd d2"><div class="day-badge">DAY<br>2</div><div class="day-hd-txt"><h3>일요일 12월 20일</h3><p>해장국 → 체크아웃 → 10:00 귀경</p></div></div>
+    <div class="tl d2">
+      <div class="tl-item star">
+        <div class="ac hl"><div class="ac-row"><div class="ac-time">08:00</div><div class="ac-body">
+          <div class="ac-name">전주 콩나물국밥 해장 <span class="tag f">🍲 해장</span></div>
+          <div class="ac-desc">현대옥·왱이집 등. 1인 8,000~10,000원.</div>
+          <div class="who"><span class="w jt">임진택 ★최애</span><span class="w all">전원</span></div>
+        </div></div></div>
+      </div>
+      <div class="tl-item">
+        <div class="ac"><div class="ac-row"><div class="ac-time">09:00</div><div class="ac-body">
+          <div class="ac-name">체크아웃 · 기념품 쇼핑 <span class="tag h">마무리</span></div>
+          <div class="ac-desc">짐 챙기고 태조로 한과·전통주 쇼핑.<br>
+            <span style="font-size:11px;color:var(--fg2)">📌 체크아웃 시각: 꽃샘·빈센트(11:00) / 게스트하우스(10:00~11:00) / 한옥 독채(10:00) — 미리 확인</span>
+          </div>
+        </div></div></div>
+      </div>
+      <div class="tl-item">
+        <div class="ac"><div class="ac-row"><div class="ac-time">10:00</div><div class="ac-body">
+          <div class="ac-name">서울 귀경 출발 🚗</div>
+          <div class="ac-desc">서울 도착 약 12:30~13:00.</div>
+        </div></div></div>
+      </div>
+    </div>
+    <div class="skip-box">⏭ B코스 스킵: <strong>한복 체험</strong> (임진택·영신이 취향 아님, 시간 단축) · <strong>한지공방 체험</strong> (식도락 집중). 대신 남부시장 간식 투어 추가.</div>
+  </div>
+
+  <!-- ============ OPTION C ============ -->
+  <div class="opt-panel" id="opt-c">
+    <div class="skip-box" style="border-color:var(--d2);margin-bottom:1rem">
+      <strong>C코스 · 여유 힐링 코스</strong> — 노래방 없이 여유롭게. 카페 오래 앉기 + 한옥 산책 중심. 추천: 명숙이★ / 지숙이★
+    </div>
+
+    <div class="day-hd d1"><div class="day-badge">DAY<br>1</div><div class="day-hd-txt"><h3>토요일 12월 19일</h3><p>도착 → 비빔밥 → 카페 → 한옥산책 → 소고기 → 막걸리 → 조기 귀숙</p></div></div>
+    <div class="tl d1">
+      <div class="tl-item">
+        <div class="ac"><div class="ac-row"><div class="ac-time">13:30</div><div class="ac-body">
+          <div class="ac-name">전주 도착 · 짐 맡기기 <span class="tag h">숙소</span></div>
+          <div class="ac-desc">숙소 짐 맡기기.<br>
+          <span style="font-size:11px;color:var(--gold)">🏨 숙소별 위치:</span>
+          <span style="font-size:11px;color:var(--fg2)"> 꽃샘호텔(차로 이동) · 낭만시대·산아래(도보 1~3분) · 연우당(마을 내부) · 더빈센트(도보 4분)</span></div>
+          <div class="who"><span class="w jt">임진택</span><span class="w g">건이</span><span class="w js">지숙</span><span class="w ek">은경</span><span class="w ms">명숙</span></div>
+        </div></div></div>
+      </div>
+      <div class="tl-item star">
+        <div class="ac hl"><div class="ac-row"><div class="ac-time">14:00</div><div class="ac-body">
+          <div class="ac-name">점심 — 전주 돌솥 비빔밥 <span class="tag f">🍚 식사</span></div>
+          <div class="ac-desc">한국관·고궁·가족회관. 1인 12,000~15,000원.</div>
+          <div class="who"><span class="w ms">명숙이 ★최애</span><span class="w all">전원</span></div>
+        </div></div></div>
+      </div>
+      <div class="tl-item star">
+        <div class="ac hl"><div class="ac-row"><div class="ac-time">15:00</div><div class="ac-body">
+          <div class="ac-name">라한호텔 하녹당 카페 (여유롭게) <span class="tag c">☕ 카페</span></div>
+          <div class="ac-desc">루프탑에서 느긋하게 한옥마을 전경. 디저트·음료 여유있게. 음료 약 7,000원.</div>
+          <div class="who"><span class="w js">지숙이 ★</span><span class="w ms">명숙이 ★</span><span class="w ek">은경</span><span class="w all">전원</span></div>
+          <div class="src">📎 <a href="https://mom-mom.net/travel/places/69520636669da585e5e7302e" target="_blank">mom-mom.net 2026 소개</a> · 완산구 기린대로 85 라한호텔 2F</div>
+        </div></div></div>
+      </div>
+      <div class="tl-item">
+        <div class="ac"><div class="ac-row"><div class="ac-time">16:30</div><div class="ac-body">
+          <div class="ac-name">경기전 · 한옥마을 느린 산책 <span class="tag s">관광</span></div>
+          <div class="ac-desc">경기전 짧게 + 오목대 전망. 한옥 골목 사진 타임.</div>
+          <div class="who"><span class="w all">전원</span></div>
+        </div></div></div>
+      </div>
+      <div class="tl-item join">
+        <div class="ac join-card"><div class="ac-row"><div class="ac-time">18:00</div><div class="ac-body">
+          <div class="ac-name">체크인 · 영근이 합류! <span class="tag h">숙소</span></div>
+          <div class="ac-desc">숙소 체크인 + 영근이 합류.<br>
+            <span style="font-size:11px;display:block;margin-top:.4rem;padding:.4rem .6rem;background:color-mix(in srgb,var(--gold) 10%,transparent);border-radius:6px">
+              <strong style="color:var(--gold)">🏨 숙소 옵션 & 1인 예상가 (11월 주말):</strong><br>
+              · <strong>낭만시대 게스트하우스</strong> 도보 1분 — 2.5~3만원 ★최저<br>
+              · <strong>산아래</strong> 도보 3분 — 3.7~4만원<br>
+              · <strong>연우당·정가 한옥</strong> 마을 내부 — 4~5만원, 온돌 독채<br>
+              · <strong>더 빈센트</strong> 도보 4분 — 5~7만원, 호텔형<br>
+              · <strong>꽃샘 호텔</strong> 도보 10분 — 3~5만원, 주차 편함
+            </span>
+          </div>
+          <div class="who"><span class="w yg">영근이 도착 ★</span><span class="w all">7명 완성</span></div>
+        </div></div></div>
+      </div>
+      <div class="tl-item star">
+        <div class="ac hl"><div class="ac-row"><div class="ac-time">19:00</div><div class="ac-body">
+          <div class="ac-name">저녁 — 한우 특수부위 모듬 <span class="tag f">🥩 식사</span></div>
+          <div class="ac-desc">특수부위 소량씩. 1인 35,000~45,000원.</div>
+          <div class="who"><span class="w ys">영신이 ★최애</span><span class="w all">전원</span></div>
+        </div></div></div>
+      </div>
+      <div class="tl-item star">
+        <div class="ac hl"><div class="ac-row"><div class="ac-time">21:00</div><div class="ac-body">
+          <div class="ac-name">전주 막걸리 2차 <span class="tag drink">🍶 막걸리</span></div>
+          <div class="ac-desc">삼백집·왱이집 등. 은경이 저칼로리 안주·지숙이 논알코올.</div>
+          <div class="who"><span class="w jt">임진택 ★</span><span class="w ek">은경이 ★</span><span class="w yg">영근</span><span class="w g">건이</span><span class="w ys">영신</span><span class="w ms">명숙</span><span class="w js">지숙(논알코올)</span></div>
+        </div></div></div>
+      </div>
+      <div class="tl-item">
+        <div class="ac"><div class="ac-row"><div class="ac-time">23:00</div><div class="ac-body">
+          <div class="ac-name">숙소 복귀 · 여유롭게 취침 <span class="tag h">숙소</span></div>
+          <div class="ac-desc">노래방 없이 일찍 귀숙. 편의점 간식 + 담소.</div>
+        </div></div></div>
+      </div>
+    </div>
+
+    <div class="day-hd d2"><div class="day-badge">DAY<br>2</div><div class="day-hd-txt"><h3>일요일 12월 20일</h3><p>해장국 → 체크아웃 → 10:00 귀경</p></div></div>
+    <div class="tl d2">
+      <div class="tl-item star">
+        <div class="ac hl"><div class="ac-row"><div class="ac-time">08:00</div><div class="ac-body">
+          <div class="ac-name">전주 콩나물국밥 해장 <span class="tag f">🍲 해장</span></div>
+          <div class="ac-desc">현대옥·왱이집. 1인 8,000~10,000원.</div>
+          <div class="who"><span class="w jt">임진택 ★최애</span><span class="w all">전원</span></div>
+        </div></div></div>
+      </div>
+      <div class="tl-item">
+        <div class="ac"><div class="ac-row"><div class="ac-time">09:00</div><div class="ac-body">
+          <div class="ac-name">체크아웃 · 한옥마을 아침 산책 <span class="tag s">산책</span></div>
+          <div class="ac-desc">사람 적은 이른 아침 한옥 골목. 기념품 구매.<br>
+            <span style="font-size:11px;color:var(--fg2)">📌 체크아웃 시각: 꽃샘·빈센트(11:00) / 게스트하우스(10:00~11:00) / 한옥 독채(10:00) — 미리 확인</span>
+          </div>
+        </div></div></div>
+      </div>
+      <div class="tl-item">
+        <div class="ac"><div class="ac-row"><div class="ac-time">10:00</div><div class="ac-body">
+          <div class="ac-name">서울 귀경 출발 🚗</div>
+          <div class="ac-desc">서울 도착 약 12:30~13:00.</div>
+        </div></div></div>
+      </div>
+    </div>
+    <div class="skip-box">⏭ C코스 스킵: <strong>노래방</strong> (명숙이·지숙이 패스 의견, 여유 선호) · <strong>한복 체험·한지공방</strong> (여유 일정상 생략). 대신 카페 시간 넉넉하게.</div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- STAY OPTIONS -->
+<div class="sec">
+  <div class="sec-label">숙소 상세 가이드</div>
+  <div class="sec-title">숙소별 특징 · 장단점 · 7인 전략</div>
+
+  <div class="skip-box" style="border-color:var(--gold);margin-bottom:1.2rem">
+    🏨 위 출발 정보의 비교표를 먼저 보세요. 아래는 <strong>각 숙소의 상세 특징과 주의사항</strong>입니다.<br>
+    7명이 함께 묵으려면 <strong>다인실 게스트하우스</strong>나 <strong>독채 한옥</strong>, 또는 <strong>2~3개 방 분리 예약</strong>이 현실적입니다.
+  </div>
+
+  <!-- CARDS -->
+  <div class="stay-grid">
+
+    <div class="stay-card cur">
+      <span class="stay-badge sb-cur">현재 계획</span>
+      <div class="stay-top">
+        <h4>꽃샘 호텔</h4>
+        <div class="stay-pills">
+          <span class="sp walk">🚶 한옥마을 도보 10분</span>
+          <span class="sp price">💰 1인 3~5만원대</span>
+          <span class="sp info">🅿 주차 가능</span>
+        </div>
+      </div>
+      <div class="stay-bar"><div class="stay-bar-fill" style="width:60%"></div></div>
+      <div class="stay-desc">현재 예약된 숙소. 한옥마을과 약간 떨어져 있지만 차량 주차하기 좋고 7인 복수 객실 운영. 편의시설 무난.</div>
+      <div class="stay-tip">📌 영근이 늦게 합류 시 호텔 앞 픽업 포인트로 적합.</div>
+    </div>
+
+    <div class="stay-card best">
+      <span class="stay-badge sb-best">가성비 ★★★</span>
+      <div class="stay-top">
+        <h4>낭만시대 게스트하우스</h4>
+        <div class="stay-pills">
+          <span class="sp walk">🚶 한옥마을 도보 1분</span>
+          <span class="sp price">💰 1인 2.5~3만원대</span>
+          <span class="sp info">👥 다인실 가능</span>
+        </div>
+      </div>
+      <div class="stay-bar"><div class="stay-bar-fill" style="width:92%"></div></div>
+      <div class="stay-desc">한옥마을 초입에 위치. 7명이 묵기엔 다인실 혼합 예약 필요하지만 가격이 가장 저렴한 편. 도보 1분이라 모든 일정 접근성 최고.</div>
+      <div class="stay-tip">⚠️ 주차공간 협소 — 차는 한옥마을 공영주차장 이용 필요. 짐 먼저 내리고 주차 후 이동 권장.</div>
+    </div>
+
+    <div class="stay-card">
+      <span class="stay-badge sb-best">접근성 ★★★</span>
+      <div class="stay-top">
+        <h4>산아래 게스트하우스</h4>
+        <div class="stay-pills">
+          <span class="sp walk">🚶 한옥마을 도보 3분</span>
+          <span class="sp price">💰 1인 3.7~4만원대</span>
+          <span class="sp info">👥 다인실·개인실 혼합</span>
+        </div>
+      </div>
+      <div class="stay-bar"><div class="stay-bar-fill" style="width:80%"></div></div>
+      <div class="stay-desc">한옥마을 접근성 좋고 여기어때 등 앱에서 평점 높음. 개인실·다인실 모두 운영해 7인 그룹에 유연하게 대응 가능.</div>
+      <div class="stay-tip">💡 주말 조기 마감 잦음. 12월 여행이면 11월 중 예약 필수.</div>
+    </div>
+
+    <div class="stay-card">
+      <span class="stay-badge sb-budget">한옥 체험</span>
+      <div class="stay-top">
+        <h4>연우당 / 정가 한옥</h4>
+        <div class="stay-pills">
+          <span class="sp walk">🚶 한옥마을 내부</span>
+          <span class="sp price">💰 1인 4~5만원대</span>
+          <span class="sp info">🏯 전통 한옥 구조</span>
+        </div>
+      </div>
+      <div class="stay-bar"><div class="stay-bar-fill" style="width:70%"></div></div>
+      <div class="stay-desc">실제 한옥 건물에서 숙박 가능. 한옥마을 내부에 위치해 이동 필요 없음. 추운 겨울엔 온돌 방이 따뜻해서 인기.</div>
+      <div class="stay-tip">⚠️ 마루·툇마루 구조라 11월 한밤 추울 수 있음. 패딩 필수. 주차는 공영주차장 이용.</div>
+    </div>
+
+    <div class="stay-card">
+      <span class="stay-badge sb-budget">단체 추천</span>
+      <div class="stay-top">
+        <h4>더 빈센트 한옥마을</h4>
+        <div class="stay-pills">
+          <span class="sp walk">🚶 한옥마을 도보 4분</span>
+          <span class="sp price">💰 1인 5만원대 (평일)</span>
+          <span class="sp info">🏨 호텔형 · 엘리베이터</span>
+        </div>
+      </div>
+      <div class="stay-bar"><div class="stay-bar-fill" style="width:65%"></div></div>
+      <div class="stay-desc">호텔 형태라 7인 복수 객실 운영에 유리. 엘리베이터·욕실 등 편의시설 충실. 가성비 호텔 유튜브에서도 소개된 곳.</div>
+      <div class="stay-tip">💡 평일 5만원대, 주말 7~9만원으로 오름. 12월 주말이면 주중 예약 대비 가격 차이 큼.</div>
+    </div>
+
+    <div class="stay-card">
+      <span class="stay-badge" style="background:var(--m-ms)">노포 감성</span>
+      <div class="stay-top">
+        <h4>전주 모텔 (객리단길 인근)</h4>
+        <div class="stay-pills">
+          <span class="sp walk">🚶 한옥마을 도보 7~10분</span>
+          <span class="sp price">💰 1인 2~3만원대</span>
+          <span class="sp info">🅿 주차 편함</span>
+        </div>
+      </div>
+      <div class="stay-bar"><div class="stay-bar-fill" style="width:55%"></div></div>
+      <div class="stay-desc">한옥마을 인근 풍남문·객리단길 주변 비즈니스 모텔. 가격 가장 저렴하지만 감성은 없음. 노래방·막걸리 2차 후 귀숙 거리 고려 필요.</div>
+      <div class="stay-tip">💡 술 마신 뒤 걸어가기엔 7~10분도 길게 느껴질 수 있음. 택시 1,500원 거리.</div>
+    </div>
+
+  </div>
+
+  <!-- 비교표 -->
+  <div class="sec-label" style="margin-bottom:.6rem">한눈에 비교</div>
+  <div class="stay-compare">
+    <table class="scmp">
+      <thead><tr>
+        <th>숙소</th>
+        <th>한옥마을까지</th>
+        <th>주차</th>
+        <th>7인 가능</th>
+        <th>1인 예상가 (12월 주말)</th>
+        <th>특이사항</th>
+      </tr></thead>
+      <tbody>
+        <tr class="row-cur">
+          <td><div class="sn">꽃샘 호텔 <small>현재 계획</small></div></td>
+          <td><span class="swalk">🚶 10분</span></td>
+          <td>✅ 가능</td>
+          <td>복수 객실</td>
+          <td><span class="sprc">3~5만원</span></td>
+          <td>영근이 합류 포인트</td>
+        </tr>
+        <tr class="row-best">
+          <td><div class="sn">낭만시대 게스트하우스 <small>가성비 최고</small></div></td>
+          <td><span class="swalk">🚶 1분 ★</span></td>
+          <td>❌ 공영주차장</td>
+          <td>다인실</td>
+          <td><span class="sprc">2.5~3만원 ★</span></td>
+          <td>가장 저렴, 접근 최고</td>
+        </tr>
+        <tr>
+          <td><div class="sn">산아래</div></td>
+          <td><span class="swalk">🚶 3분</span></td>
+          <td>❌ 공영주차장</td>
+          <td>혼합 가능</td>
+          <td><span class="sprc">3.7~4만원</span></td>
+          <td>주말 조기 마감</td>
+        </tr>
+        <tr>
+          <td><div class="sn">연우당 / 정가 한옥</div></td>
+          <td><span class="swalk">🚶 내부</span></td>
+          <td>❌ 공영주차장</td>
+          <td>독채 가능</td>
+          <td><span class="sprc">4~5만원</span></td>
+          <td>온돌, 추운 밤 주의</td>
+        </tr>
+        <tr>
+          <td><div class="sn">더 빈센트</div></td>
+          <td><span class="swalk">🚶 4분</span></td>
+          <td>🅿 협소</td>
+          <td>복수 객실</td>
+          <td><span class="sprc">5~7만원</span></td>
+          <td>호텔 편의시설 충실</td>
+        </tr>
+        <tr>
+          <td><div class="sn">모텔 (객리단길)</div></td>
+          <td><span class="swalk">🚶 7~10분</span></td>
+          <td>✅ 넉넉</td>
+          <td>복수 객실</td>
+          <td><span class="sprc">2~3만원</span></td>
+          <td>늦은 귀숙 시 걷기 애매</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 7인 전략 -->
+  <div class="skip-box" style="border-color:var(--d2)">
+    👥 <strong>7인 숙박 전략:</strong>
+    방 1개로 7명은 사실상 불가. 아래 방법 중 하나 선택 → <br>
+    ① <strong>게스트하우스 다인실 2개</strong> (낭만시대·산아래) — 가장 저렴, 1인 3만원 이하 가능<br>
+    ② <strong>한옥 독채</strong> (연우당 등) — 7~10인 독채 운영 시 1동 통째 예약, 감성↑<br>
+    ③ <strong>호텔 2~3개 객실</strong> (꽃샘·빈센트) — 편의시설 편리, 차 주차 용이<br>
+    <br>
+    🔑 <strong>예약 시 꼭 확인:</strong> 주차 대수 · 최대 인원 · 조식 포함 여부 · 12월 19일(토) 주말 성수기 요금
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- MENU DETAILS -->
+<div class="sec">
+  <div class="sec-label">맞춤 메뉴 가이드</div>
+  <div class="sec-title">지숙·은경·영신 전용 메뉴</div>
+  <div class="menu-cards">
+
+    <!-- 지숙이 -->
+    <div class="menu-card" style="border-color:var(--m-js)">
+      <h4><span class="m m-js" style="font-size:11px">지숙이</span> 🧃 논알코올 음료 (막걸리집·소고기집)</h4>
+      <div class="menu-item">오미자청 소다 <span>전북 특산 · 새콤달콤</span></div>
+      <div class="menu-item">수정과 <span>계피·생강 전통 음료</span></div>
+      <div class="menu-item">식혜 <span>달콤한 전통 쌀음료</span></div>
+      <div class="menu-item">유자차 (뜨겁게) <span>겨울 추위에 딱</span></div>
+      <div class="menu-item">복분자 주스 <span>전북 특산 과일</span></div>
+      <div class="menu-item">모과차 <span>향긋한 전통차</span></div>
+      <div class="menu-note">💡 막걸리집 대부분 전통차·음청류 주문 가능. 미리 "술 못 마셔요"라고 하면 사이다도 OK.</div>
+    </div>
+
+    <!-- 은경이 -->
+    <div class="menu-card" style="border-color:var(--m-ek)">
+      <h4><span class="m m-ek" style="font-size:11px">은경이</span> 🥬 살 안찌는 안주</h4>
+      <div class="menu-item">도라지무침 <span>저칼로리 · 아삭</span></div>
+      <div class="menu-item">콩나물무침 <span>칼로리 낮음 · 해장에도 굿</span></div>
+      <div class="menu-item">미나리강회 <span>채소+초고추장</span></div>
+      <div class="menu-item">두부김치 (두부 위주) <span>단백질 위주 주문</span></div>
+      <div class="menu-item">채소구이 (버섯·파프리카) <span>고기 굽는 김에 함께</span></div>
+      <div class="menu-item">오이생채 <span>시원하고 칼로리 거의 없음</span></div>
+      <div class="menu-item">나물 모듬 <span>시금치·고사리·취나물</span></div>
+      <div class="menu-note">💡 전주 막걸리집은 안주가 많이 나와요. 고기류는 적게, 나물·채소류 위주로 먹으면 OK.</div>
+    </div>
+
+    <!-- 영신이 -->
+    <div class="menu-card" style="border-color:var(--m-ys)">
+      <h4><span class="m m-ys" style="font-size:11px">영신이</span> 🥩 소량·다양 고기 메뉴</h4>
+      <div class="menu-item">꽃살 (부채살) <span>부드럽고 고소 · 고급 부위</span></div>
+      <div class="menu-item">안창살 <span>횡격막 특수부위 · 쫄깃함</span></div>
+      <div class="menu-item">토시살 <span>내장 주변 · 희귀 특수부위</span></div>
+      <div class="menu-item">치마살 <span>얇고 고소 · 소량 구이 최적</span></div>
+      <div class="menu-item">차돌박이 <span>얇게 썰어 소량 맛보기</span></div>
+      <div class="menu-item">특수부위 모듬 (1인 세트) <span>식당마다 2~4가지 구성</span></div>
+      <div class="menu-note">💡 한우 식당에서 "특수부위 모듬 1인분 주세요" 하면 소량씩 여러 부위 맛볼 수 있어요. 넉넉히 먹고 싶으면 꽃살 1인분 추가!</div>
+    </div>
+
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- PICKS & PASS -->
+<div class="sec">
+  <div class="sec-label">멤버별 픽 & 패스</div>
+  <div class="sec-title">각자 꼭 가고 싶은 곳 vs. 빼고 싶은 곳</div>
+  <div class="picks-table-wrap">
+    <table class="picks">
+      <thead><tr>
+        <th>멤버</th>
+        <th>✅ 꼭 하고 싶은 (픽)</th>
+        <th>❌ 빼고 싶은 (패스)</th>
+        <th>이유</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td><div class="pick-name"><span class="m m-jt" style="font-size:11px">임진택</span></div></td>
+          <td class="pick-yes">막걸리 2차, 콩나물국밥 해장</td>
+          <td class="pick-no">한복 체험, 한지공방</td>
+          <td class="reason">취향 아님 + 체력 아끼고 싶음. 먹방·음주 집중이 목표.</td>
+        </tr>
+        <tr>
+          <td><div class="pick-name"><span class="m m-yg" style="font-size:11px">영근이</span></div></td>
+          <td class="pick-yes">소고기 저녁, 노래방</td>
+          <td class="pick-no">경기전, 한지공방</td>
+          <td class="reason">늦게 오니 문화 체험 대부분 스킵. 도착 후 바로 먹고 놀기.</td>
+        </tr>
+        <tr>
+          <td><div class="pick-name"><span class="m m-g" style="font-size:11px">건이</span></div></td>
+          <td class="pick-yes">노래방 (최우선!)</td>
+          <td class="pick-no">카페 오래 앉기, 한지공방</td>
+          <td class="reason">활동적 취향. 조용히 앉아있는 것보다 움직이고 노는 걸 선호.</td>
+        </tr>
+        <tr>
+          <td><div class="pick-name"><span class="m m-js" style="font-size:11px">지숙이</span></div></td>
+          <td class="pick-yes">한복 체험, 카페, 한옥 산책</td>
+          <td class="pick-no">막걸리집 (술자리 메인)</td>
+          <td class="reason">술 못 마셔서 오래 있으면 소외감. 논알코올 주문하면 1시간 정도는 OK.</td>
+        </tr>
+        <tr>
+          <td><div class="pick-name"><span class="m m-ek" style="font-size:11px">은경이</span></div></td>
+          <td class="pick-yes">막걸리 2차, 소고기</td>
+          <td class="pick-no">과식 메뉴, 뷔페류</td>
+          <td class="reason">술은 즐기지만 살 안찌게 먹고 싶음. 안주는 나물·채소 위주로.</td>
+        </tr>
+        <tr>
+          <td><div class="pick-name"><span class="m m-ys" style="font-size:11px">영신이</span></div></td>
+          <td class="pick-yes">한우 특수부위 모듬</td>
+          <td class="pick-no">비빔밥 (밥 위주 메뉴)</td>
+          <td class="reason">고기 위주 식사 선호. 비빔밥은 밥이 많아서 취향 아님. 소고기 집중!</td>
+        </tr>
+        <tr>
+          <td><div class="pick-name"><span class="m m-ms" style="font-size:11px">명숙이</span></div></td>
+          <td class="pick-yes">전주 비빔밥 (최우선!), 한옥 산책</td>
+          <td class="pick-no">노래방</td>
+          <td class="reason">조용한 편, 큰 소리 환경 부담. 맛집 탐방·산책이 더 즐거움.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- DECEMBER FESTIVALS -->
+<div class="sec">
+  <div class="sec-label">12월 겨울 행사 정보</div>
+  <div class="sec-title">전주한옥마을 12월에 열리는 축제 & 행사</div>
+
+  <div class="fest-status-wrap">
+    <div class="fest-status">
+      📌 <strong>참고:</strong> 12월 19~20일 우리 여행과 함께 즐길 수 있는 12월 행사 정보예요. 연말 방문 계획이나 친구 추천용으로 활용해요!<br>
+      아직 공식 발표가 없는 행사는 작년 기준으로 정리했으니, 방문 전 <strong>비짓전주 공식 사이트</strong>에서 최종 확인 필수.
+    </div>
+  </div>
+
+  <div class="fest-grid">
+
+    <!-- 제야축제 -->
+    <div class="fest-card">
+      <div class="fest-img fi-yeojae">
+        <div class="fi-year">12.31 ~ 1.1</div>
+        <div class="fi-emoji">🎆</div>
+        <div class="fi-label">제야축제 · 카운트다운</div>
+      </div>
+      <div class="fest-body">
+        <h4>전주 제야축제 · 새해 카운트다운</h4>
+        <div class="fest-meta">
+          <span class="fmeta date">📅 12월 31일 ~ 1월 1일</span>
+          <span class="fmeta loc">📍 전주시청 앞 노송광장</span>
+          <span class="fmeta">🆓 무료</span>
+        </div>
+        <div class="fest-desc">
+          전주 최대 연말 카운트다운 행사. 전주시청 앞 노송광장에서 열리며, <strong>불꽃놀이·버스킹·전통공연</strong>이 함께 진행됩니다.<br><br>
+          자정이 되면 새해 타종과 함께 카운트다운이 시작되고, 전통 풍물패와 현대 공연이 어우러진 무대가 열려요. 한옥마을에서 도보 15분 거리라 여행 중 연결하기 좋아요.
+        </div>
+        <div class="fest-tips">
+          💡 <strong>팁:</strong> 행사는 밤 9시부터 시작. 한옥마을에서 저녁 먹고 걸어서 이동 가능. 자정 이후 귀숙 대비 숙소 미리 체크.
+        </div>
+      </div>
+    </div>
+
+    <!-- 국립무형유산원 송년공연 -->
+    <div class="fest-card">
+      <div class="fest-img fi-gukip">
+        <div class="fi-year">12월 중</div>
+        <div class="fi-emoji">🎭</div>
+        <div class="fi-label">국립무형유산원 · 송년공연</div>
+      </div>
+      <div class="fest-body">
+        <h4>국립무형유산원 송년 전통공연</h4>
+        <div class="fest-meta">
+          <span class="fmeta date">📅 12월 중 (날짜 미정)</span>
+          <span class="fmeta loc">📍 국립무형유산원 (완산구 서학로)</span>
+          <span class="fmeta">무료~소액</span>
+        </div>
+        <div class="fest-desc">
+          국가지정 무형문화재 보유자들이 출연하는 송년 특별공연. <strong>판소리·민속춤·농악·가야금 병창</strong> 등 한국 전통 예술의 정수를 한 무대에서 감상할 수 있어요.<br><br>
+          전주 한옥마을에서 차로 10분 거리. 연간 방문객이 꾸준히 늘고 있는 전통예술 명소예요. 공연 전후 상설 전시관 관람도 가능.
+        </div>
+        <div class="fest-tips">
+          💡 <strong>팁:</strong> 공연 일정은 12월 초 국립무형유산원 홈페이지 공지. 사전 예매 추천. 무형유산 디지털 아카이브 전시관은 상시 무료.
+        </div>
+      </div>
+    </div>
+
+    <!-- 한옥마을 겨울 야경 -->
+    <div class="fest-card">
+      <div class="fest-img fi-winter">
+        <div class="fi-year">12월 연중</div>
+        <div class="fi-emoji">🏮</div>
+        <div class="fi-label">한옥마을 겨울 야경</div>
+      </div>
+      <div class="fest-body">
+        <h4>한옥마을 겨울 야경 & 미디어 파사드</h4>
+        <div class="fest-meta">
+          <span class="fmeta date">📅 12월 내내</span>
+          <span class="fmeta loc">📍 경기전·오목대·태조로 일대</span>
+          <span class="fmeta">🆓 무료</span>
+        </div>
+        <div class="fest-desc">
+          12월에는 한옥마을 처마 아래 <strong>조명 장식</strong>이 걸려 낮과 다른 아름다운 야경이 펼쳐져요. 경기전 담장을 따라 이어지는 붉은 한지 등과 오목대에서 내려다보는 한옥마을 야경은 겨울에 특히 환상적.<br><br>
+          12월 주말에는 태조로에서 버스킹과 거리 공연이 자발적으로 열리기도 해요. 차가운 날씨에 뜨거운 군밤·어묵 국물과 함께 즐기는 한옥마을 야경 산책이 겨울 묘미!
+        </div>
+        <div class="fest-tips">
+          💡 <strong>팁:</strong> 야경 최적 시간 오후 6~9시. 오목대 → 경기전 담장 → 태조로 → 풍남문 코스 추천. 핫초코 한 잔은 필수!
+        </div>
+      </div>
+    </div>
+
+    <!-- 크리스마스 거리 분위기 -->
+    <div class="fest-card">
+      <div class="fest-img fi-xmas">
+        <div class="fi-year">12.20 ~ 12.25</div>
+        <div class="fi-emoji">🎄</div>
+        <div class="fi-label">크리스마스 · 전통+현대 조화</div>
+      </div>
+      <div class="fest-body">
+        <h4>전주 크리스마스 · 전동성당 조명 축제</h4>
+        <div class="fest-meta">
+          <span class="fmeta date">📅 12월 20일경 ~ 25일</span>
+          <span class="fmeta loc">📍 전동성당·풍남문광장</span>
+          <span class="fmeta">🆓 무료</span>
+        </div>
+        <div class="fest-desc">
+          한옥마을 한가운데 위치한 <strong>전동성당</strong>의 크리스마스 조명은 전주의 대표 겨울 명소. 고딕 양식의 성당에 화려한 조명이 더해져 색다른 아름다움을 선사해요.<br><br>
+          풍남문광장과 태조로 일대에 크리스마스 마켓이 열리고, 카페 거리에서는 캐럴과 함께 따뜻한 음료를 즐길 수 있어요. 한옥+성당+크리스마스 조명의 독특한 조합은 전주만의 매력!
+        </div>
+        <div class="fest-tips">
+          💡 <strong>팁:</strong> 전동성당 조명은 오후 5시 반부터. 한복 입고 성당 앞 사진 찍는 게 인기! 크리스마스 주간 주말은 사람이 매우 많으니 평일 방문 추천.
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 추가 소규모 행사 -->
+  <div class="sec-label" style="margin-top:1.2rem">소규모 & 상시 겨울 행사</div>
+  <div class="tl d2" style="margin-top:.8rem">
+    <div class="tl-item">
+      <div class="ac"><div class="ac-row"><div class="ac-time">12월<br>매주말</div><div class="ac-body">
+        <div class="ac-name">동문 예술거리 버스킹 & 공방 체험 <span class="tag s">체험</span></div>
+        <div class="ac-desc">전통주·한지·도자기 공방 상시 운영. 동문거리 카페와 소규모 갤러리에서 아티스트 버스킹 비정기 진행. 겨울엔 사람이 적어 오히려 여유롭게 즐길 수 있어요.</div>
+      </div></div></div>
+    </div>
+    <div class="tl-item">
+      <div class="ac"><div class="ac-row"><div class="ac-time">12월<br>상시</div><div class="ac-body">
+        <div class="ac-name">전주 남부시장 토요야시장 <span class="tag f">🍡 먹거리</span></div>
+        <div class="ac-desc">매주 토요일 오후 7시~11시. 겨울에도 운영 (우천 시 일부 취소). 군고구마·어묵·핫도그 등 겨울 간식이 더 맛있어지는 계절! 외부 공간이라 두꺼운 옷 필수.</div>
+      </div></div></div>
+    </div>
+    <div class="tl-item">
+      <div class="ac"><div class="ac-row"><div class="ac-time">12월<br>상시</div><div class="ac-body">
+        <div class="ac-name">전주 막걸리 골목 겨울 특선주 <span class="tag drink">🍶 막걸리</span></div>
+        <div class="ac-desc">삼백집·왱이집 등 막걸리 골목은 12월에도 성업 중. 겨울 한정으로 <strong>따뜻한 동동주·데운 막걸리</strong>를 내는 집도 있어요. 군불 냄새 나는 한옥 술집 분위기가 최고!</div>
+      </div></div></div>
+    </div>
+    <div class="tl-item">
+      <div class="ac"><div class="ac-row"><div class="ac-time">12월<br>평일</div><div class="ac-body">
+        <div class="ac-name">한옥마을 사진 명소 비수기 황금 타임 <span class="tag s">📸 사진</span></div>
+        <div class="ac-desc">12월 평일에는 관광객이 적어 경기전·오목대·교동 골목을 한적하게 즐길 수 있어요. 눈 내리는 날 한옥마을은 1년 중 가장 아름다운 풍경. 첫눈 오면 반드시 달려가야 해요!</div>
+      </div></div></div>
+    </div>
+  </div>
+
+  <div class="skip-box" style="border-color:var(--accent2)">
+    🗓 <strong>공식 일정 확인:</strong>
+    <a href="https://tour.jeonju.go.kr" target="_blank" style="color:var(--accent2)">비짓전주 (tour.jeonju.go.kr)</a> ·
+    <a href="https://tour.jb.go.kr" target="_blank" style="color:var(--accent2)">투어전북 (tour.jb.go.kr)</a> — 12월 초에 최종 일정 업데이트돼요
+  </div>
+</div>
+
+<!-- APPLY MODAL -->
+<div class="modal-overlay" id="applyModal" onclick="closeOnOverlay(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeApplyModal()">✕</button>
+    <div id="modalForm">
+      <div class="modal-title">📍 다른 지역 신청하기</div>
+      <div class="modal-sub">원하시는 지역의 1박2일 여행 일정표를 만들어 드릴게요!<br>아래 정보를 남겨주시면 연락드리겠습니다.</div>
+      <div class="form-group">
+        <label class="form-label" for="f-region">여행하고 싶은 지역명 *</label>
+        <input class="form-input" id="f-region" type="text" placeholder="예: 경주, 제주, 강릉, 부산…" maxlength="50">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="f-email">이메일 주소 *</label>
+        <input class="form-input" id="f-email" type="email" placeholder="예: example@email.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="f-phone">핸드폰 번호 *</label>
+        <input class="form-input" id="f-phone" type="tel" placeholder="예: 010-1234-5678" maxlength="13" oninput="formatPhone(this)">
+      </div>
+      <button class="submit-btn" onclick="submitApply()">신청하기</button>
+    </div>
+    <div class="modal-success" id="modalSuccess" style="display:none">
+      <div class="s-icon">🎉</div>
+      <h3>신청이 완료되었어요!</h3>
+      <p>입력하신 정보를 확인 후<br>빠르게 연락드리겠습니다.<br><br><strong id="success-region" style="color:var(--accent)"></strong> 여행 일정표를 준비할게요!</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>전주 한옥마을 1박2일 · 2026년 12월 19~20일 · 꽃샘 호텔</p>
+  <p style="margin-top:.3rem;opacity:.6">임진택 · 영근이 · 건이 · 지숙이 · 은경이 · 영신이 · 명숙이 🎉</p>
+</footer>
+
+<script>
+function selectOpt(id, el) {
+  document.querySelectorAll('.opt-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.opt-panel').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('opt-' + id).classList.add('active');
+}
+
+function openApplyModal() {
+  document.getElementById('applyModal').classList.add('open');
+  document.getElementById('modalForm').style.display = '';
+  document.getElementById('modalSuccess').style.display = 'none';
+  document.getElementById('f-region').value = '';
+  document.getElementById('f-email').value = '';
+  document.getElementById('f-phone').value = '';
+  document.body.style.overflow = 'hidden';
+}
+
+function closeApplyModal() {
+  document.getElementById('applyModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closeOnOverlay(e) {
+  if (e.target === document.getElementById('applyModal')) closeApplyModal();
+}
+
+function formatPhone(input) {
+  let v = input.value.replace(/\D/g, '');
+  if (v.length <= 3) input.value = v;
+  else if (v.length <= 7) input.value = v.slice(0,3) + '-' + v.slice(3);
+  else input.value = v.slice(0,3) + '-' + v.slice(3,7) + '-' + v.slice(7,11);
+}
+
+const AIRTABLE_TOKEN = 'pat2UqThMBsIwjuSl.5d153d61383b8fda348e86ead5961a0f8c8cba9df6579a3fc190924ef4dc8804';
+const AIRTABLE_BASE  = 'appllFEflTdv0rsQH';
+const AIRTABLE_TABLE = 'tblBCP0c1qfZw9PjW';
+
+async function submitApply() {
+  const region = document.getElementById('f-region').value.trim();
+  const email  = document.getElementById('f-email').value.trim();
+  const phone  = document.getElementById('f-phone').value.trim();
+
+  if (!region) { alert('여행 지역명을 입력해주세요.'); document.getElementById('f-region').focus(); return; }
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { alert('올바른 이메일 주소를 입력해주세요.'); document.getElementById('f-email').focus(); return; }
+  if (!phone || phone.replace(/\D/g,'').length < 10) { alert('올바른 핸드폰 번호를 입력해주세요.'); document.getElementById('f-phone').focus(); return; }
+
+  const btn = document.querySelector('.submit-btn');
+  btn.textContent = '저장 중…';
+  btn.disabled = true;
+
+  try {
+    const now = new Date().toISOString();
+    const res = await fetch(`https://api.airtable.com/v0/${AIRTABLE_BASE}/${AIRTABLE_TABLE}`, {
+      method: 'POST',
+      headers: { 'Authorization': `Bearer ${AIRTABLE_TOKEN}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ records: [{ fields: { '지역명': region, '이메일': email, '핸드폰번호': phone, '신청일시': now } }] })
+    });
+    if (!res.ok) throw new Error(await res.text());
+
+    document.getElementById('success-region').textContent = region;
+    document.getElementById('modalForm').style.display = 'none';
+    document.getElementById('modalSuccess').style.display = '';
+  } catch(err) {
+    console.error(err);
+    alert('저장 중 오류가 발생했습니다. API 토큰을 확인해주세요.');
+    btn.textContent = '신청하기';
+    btn.disabled = false;
+  }
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeApplyModal();
+});
+</script>
